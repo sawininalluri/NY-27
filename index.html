@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Prophecy</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    font-family: Georgia, serif;
+    color: #e9d5ff;
+    background: linear-gradient(
+        180deg,
+        #2e004f 0%,
+        #150020 55%,
+        #000000 100%
+    );
+    overflow: hidden;
+}
+
+main {
+    text-align: center;
+    width: min(90%, 650px);
+}
+
+h1 {
+    font-size: clamp(26px, 5vw, 46px);
+    font-weight: normal;
+    color: #e9d5ff;
+    text-shadow:
+        0 0 10px #a855f7,
+        0 0 25px #7e22ce,
+        0 0 40px #581c87;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 35px;
+}
+
+button {
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    width: min(38vw, 190px);
+    touch-action: manipulation;
+}
+
+button svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.wings {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#yes.flying .wings {
+    opacity: 1;
+}
+
+#yes.flying {
+    z-index: 10;
+}
+
+#result {
+    font-size: clamp(22px, 4vw, 30px);
+    font-weight: bold;
+    color: #e9d5ff;
+    text-shadow: 0 0 15px #a855f7;
+    line-height: 1.5;
+}
+
+.sparkle {
+    position: fixed;
+    color: #d8b4fe;
+    pointer-events: none;
+    animation: twinkle 3s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0.2;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateY(-15px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sparkle {
+        animation: none;
+    }
+}
+
+#yes.running svg {
+    animation: run 0.18s infinite alternate;
+}
+
+@keyframes run {
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+    to {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+#yes.running svg {
+    animation: scurry 0.18s infinite alternate;
+}
+
+@keyframes scurry {
+    from {
+        transform: translateY(0) rotate(-5deg);
+    }
+    to {
+        transform: translateY(-8px) rotate(5deg);
+    }
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  user-select: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Magical floating sparkles -->
+<span class="sparkle" style="top:10%; left:15%;">✧</span>
+<span class="sparkle" style="top:20%; left:80%;">✦</span>
+<span class="sparkle" style="top:75%; left:12%;">✧</span>
+<span class="sparkle" style="top:85%; left:85%;">✦</span>
+<span class="sparkle" style="top:40%; left:8%;">⋆</span>
+<span class="sparkle" style="top:60%; left:92%;">✧</span>
+
+<main>
+
+<h1>✧ 𝒮𝒽ℴ𝓊𝓁𝒹 ℐ 𝓇ℯ𝓋ℯ𝒶𝓁 𝓎ℴ𝓊𝓇 𝟚𝟘𝟚𝟟 𝓅𝓇ℯ𝒹𝒾𝒸𝓉𝒾ℴ𝓃? ✧</h1>
+
+<div class="choices">
+
+<button id="yes" aria-label="Yes">
+<svg viewBox="0 0 240 180" aria-hidden="true">
+
+<defs>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#302638"/>
+        <stop offset="100%" stop-color="#09070d"/>
+    </linearGradient>
+
+    <g id="cat">
+
+        <!-- Curled tail -->
+        <path d="M174 117
+            Q226 137 225 100
+            Q222 78 208 88
+            Q199 97 210 103
+            Q215 116 181 104"
+            fill="#17121d"
+            stroke="#594367"
+            stroke-width="3"/>
+
+        <!-- Fluffy body -->
+        <path d="M64 105
+            Q73 74 107 79
+            Q134 62 161 81
+            Q194 79 198 110
+            Q209 139 185 148
+            L67 148
+            Q44 140 64 105Z"
+            fill="url(#fur)"
+            stroke="#594367"
+            stroke-width="3"/>
+
+        <!-- Pointy ears and head -->
+        <path d="M23 90
+            L22 47
+            Q24 40 31 47
+            L52 65
+            Q65 60 77 66
+            L98 45
+            Q104 42 104 51
+            L101 91
+            Q113 116 91 132
+            Q60 149 30 127
+            Q11 111 23 90Z"
+            fill="url(#fur)"
+            stroke="#594367"
+            stroke-width="3"/>
+
+        <!-- Inner ears -->
+        <path d="M29 55 L34 82 L48 70Z"
+            fill="#744a82"/>
+        <path d="M96 55 L81 70 L96 81Z"
+            fill="#744a82"/>
+
+        <!-- Nose -->
+        <path d="M51 109 L61 109 L56 115Z"
+            fill="#b58ac7"/>
+
+        <!-- Mouth -->
+        <path d="M56 115 Q51 123 45 118
+            M56 115 Q61 123 67 118"
+            fill="none" stroke="#a28baa"
+            stroke-width="2"/>
+
+        <!-- Whiskers -->
+        <g stroke="#a28baa" stroke-width="2">
+            <path d="M36 110 L5 104"/>
+            <path d="M36 117 L4 120"/>
+            <path d="M75 110 L108 103"/>
+            <path d="M75 117 L109 122"/>
+        </g>
+
+        <!-- Front paws -->
+        <ellipse cx="48" cy="143" rx="25" ry="10"
+            fill="#19131f" stroke="#594367"
+            stroke-width="2"/>
+
+        <ellipse cx="81" cy="145" rx="23" ry="9"
+            fill="#19131f" stroke="#594367"
+            stroke-width="2"/>
+
+    </g>
+</defs>
+
+<use href="#cat"/>
+
+<!-- Violet eyes -->
+<ellipse cx="39" cy="94" rx="9" ry="6"
+    fill="#c084fc"/>
+<ellipse cx="78" cy="94" rx="9" ry="6"
+    fill="#c084fc"/>
+<ellipse cx="39" cy="94" rx="2" ry="6"
+    fill="#190a26"/>
+<ellipse cx="78" cy="94" rx="2" ry="6"
+    fill="#190a26"/>
+
+<text x="151" y="123" text-anchor="middle"
+    fill="#e9d5ff" font-size="27"
+    font-weight="bold">YES</text>
+
+</svg>
+</button>
+
+<button id="no" aria-label="No">
+<svg viewBox="0 0 240 180" aria-hidden="true">
+
+<use href="#cat"/>
+
+<!-- Golden eyes -->
+<ellipse cx="39" cy="94" rx="9" ry="6"
+    fill="#facc15"/>
+<ellipse cx="78" cy="94" rx="9" ry="6"
+    fill="#facc15"/>
+<ellipse cx="39" cy="94" rx="2" ry="6"
+    fill="#190a26"/>
+<ellipse cx="78" cy="94" rx="2" ry="6"
+    fill="#190a26"/>
+
+<text x="151" y="123" text-anchor="middle"
+    fill="#e9d5ff" font-size="27"
+    font-weight="bold">NO</text>
+
+</svg>
+</button>
+
+</div>
+
+<p id="result" aria-live="polite"></p>
+
+</main>
+
+<script>
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const result = document.getElementById("result");
+
+let flying = false;
+let finished = false;
+
+function flyAway() {
+    if (flying || finished) return;
+    flying = true;
+
+    const start = yes.getBoundingClientRect();
+
+    const x = Math.random() *
+        Math.max(0, window.innerWidth - start.width);
+
+    const y = Math.random() *
+        Math.max(0, window.innerHeight - start.height);
+
+    yes.style.position = "fixed";
+    yes.style.left = start.left + "px";
+    yes.style.top = start.top + "px";
+
+    yes.classList.add("running");
+
+    const run = yes.animate([
+        { left: start.left + "px", top: start.top + "px" },
+        { left: x + "px", top: y + "px" }
+    ], {
+        duration: 650,
+        easing: "ease-in-out",
+        fill: "forwards"
+    });
+
+    run.onfinish = () => {
+        yes.style.left = x + "px";
+        yes.style.top = y + "px";
+        run.cancel();
+        yes.classList.remove("running");
+        flying = false;
+    };
+}
+
+yes.addEventListener("pointerenter", flyAway);
+yes.addEventListener("click", flyAway);
+
+no.addEventListener("click", () => {
+    finished = true;
+
+    yes.style.display = "none";
+    no.style.display = "none";
+
+    result.textContent =
+        "Too late. The prophecy is loading… ✨";
+
+    setTimeout(() => {
+        result.innerHTML = `
+            🔮 Your 2027 prediction:<br><br>
+            Idk what’s happening in 2027, but I hope we get more sleep and fewer exams 🤭.<br><br>
+            ✨🎆 HAPPY NEW YEAR 2027! 🎆✨
+        `;
+    }, 1200);
+});
+</script>
+
+</body>
+</html>
